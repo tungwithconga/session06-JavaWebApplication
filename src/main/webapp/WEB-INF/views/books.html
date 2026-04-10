@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div></div>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Tác giả</th>
+        <th>Giá</th>
+        <th>Chi tiết</th>
+    </tr>
+
+    <tr th:each="b : ${books}">
+
+        <td th:text="${b.id}"></td>
+        <td th:text="${b.name}"></td>
+        <td th:text="${b.author}"></td>
+        <td th:text="${b.price}"></td>
+        <td>
+            <a th:href="@{/books/{id}(id=${b.id})}">Xem</a>
+        </td>
+    </tr>
+</table>
+<div></div>
+
+</body>
+</html>
